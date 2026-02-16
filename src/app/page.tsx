@@ -64,9 +64,13 @@ export default function Home() {
     []
   );
 
+
+  // const brands = useMemo(
+  //   () => ["all", ...Array.from(new Set(products.map((p) => p.brand)))],
+  //   []
+  // );
   const filteredProducts = useMemo(() => {
     return products.filter((product) => {
-      // Category filter: "Samsung Offers" = Samsung brand; others = section match
       if (selectedSection === "Samsung Offers") {
         if (product.brand !== "Samsung") return false;
       } else if (selectedSection && product.section !== selectedSection) {
